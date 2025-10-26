@@ -1,0 +1,5 @@
+{
+  "name": "Violet Health EHR Dashboard",
+  "description": "A minimal, modern dashboard for viewing and managing FHIR R4 patient data. It provides a clean interface for clinical admins to review patient information, observations, and audit logs, with an AI-powered health summary feature.",
+  "requestFramePermissions": []
+}

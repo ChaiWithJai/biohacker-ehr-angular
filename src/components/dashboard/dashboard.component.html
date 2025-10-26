@@ -1,0 +1,47 @@
+<div class="space-y-6">
+  <h2 class="text-3xl font-bold text-slate-800 dark:text-slate-100">Welcome, Admin</h2>
+
+  @if (stats$ | async; as stats) {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card: Patients -->
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-500 dark:text-slate-400">Total Patients</h3>
+          <p class="text-4xl font-bold text-slate-900 dark:text-white mt-2">{{ stats.patientCount }}</p>
+        </div>
+        <a [routerLink]="['/patients']" class="text-sm text-primary-600 dark:text-primary-400 hover:underline mt-4">View Patients &rarr;</a>
+      </div>
+      <!-- Card: Observations -->
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-500 dark:text-slate-400">Total Observations</h3>
+          <p class="text-4xl font-bold text-slate-900 dark:text-white mt-2">{{ stats.observationCount }}</p>
+        </div>
+        <a [routerLink]="['/patients']" class="text-sm text-primary-600 dark:text-primary-400 hover:underline mt-4">Review Observations &rarr;</a>
+      </div>
+      <!-- Card: Audit Events -->
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-500 dark:text-slate-400">Audit Events</h3>
+          <p class="text-4xl font-bold text-slate-900 dark:text-white mt-2">{{ stats.auditEventCount }}</p>
+        </div>
+        <a [routerLink]="['/audit-log']" class="text-sm text-primary-600 dark:text-primary-400 hover:underline mt-4">View Audit Log &rarr;</a>
+      </div>
+      <!-- Card: API Status -->
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-500 dark:text-slate-400">FHIR API Status</h3>
+          <div class="flex items-center mt-2">
+            <span class="h-3 w-3 rounded-full bg-green-500 mr-2"></span>
+            <p class="text-4xl font-bold text-slate-900 dark:text-white">Online</p>
+          </div>
+        </div>
+         <p class="text-sm text-slate-500 dark:text-slate-400 mt-4">All systems operational.</p>
+      </div>
+    </div>
+  } @else {
+    <div class="p-8">
+      <app-spinner></app-spinner>
+    </div>
+  }
+</div>

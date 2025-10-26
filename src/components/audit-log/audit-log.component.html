@@ -1,0 +1,51 @@
+
+<div class="space-y-4">
+  <h2 class="text-3xl font-bold text-slate-800 dark:text-slate-100">Audit Log</h2>
+
+  <div class="bg-white dark:bg-slate-800 rounded-lg shadow overflow-hidden">
+    @if (auditEvents$ | async; as events) {
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left text-slate-500 dark:text-slate-400">
+          <thead class="text-xs text-slate-700 uppercase bg-slate-50 dark:bg-slate-700 dark:text-slate-300">
+            <tr>
+              <th scope="col" class="px-6 py-3">Timestamp</th>
+              <th scope="col" class="px-6 py-3">Agent</th>
+              <th scope="col" class="px-6 py-3">Action</th>
+              <th scope="col" class="px-6 py-3">Outcome</th>
+              <th scope="col" class="px-6 py-3">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (event of events; track event.id) {
+              <tr class="bg-white border-b dark:bg-slate-800 dark:border-slate-700">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  {{ event.recorded | date:'medium' }}
+                </td>
+                <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">
+                  {{ event.agent[0].who.display }}
+                </td>
+                <td class="px-6 py-4">
+                  {{ event.type.display }}
+                </td>
+                <td class="px-6 py-4">
+                  @if (event.outcome === '0') {
+                    <span class="px-2 py-1 text-xs font-medium text-green-800 bg-green-100 rounded-full dark:bg-green-900 dark:text-green-300">Success</span>
+                  } @else {
+                    <span class="px-2 py-1 text-xs font-medium text-red-800 bg-red-100 rounded-full dark:bg-red-900 dark:text-red-300">Failure</span>
+                  }
+                </td>
+                <td class="px-6 py-4">
+                  {{ event.entity[0].description }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="p-8">
+        <app-spinner></app-spinner>
+      </div>
+    }
+  </div>
+</div>
